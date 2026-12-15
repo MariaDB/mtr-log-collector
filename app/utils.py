@@ -61,7 +61,7 @@ class XMLTestFailureCollection(TestFailureCollection):
                             self._failures.append(
                                 TestFailure(
                                     test_run_id=test_run_id,
-                                    test_name=test_suite + "." + test_name,
+                                    test_name=f"{test_suite}.{test_name}" if test_suite else test_name,
                                     test_variant=test_variant,
                                     failure_text=result.text,
                                 )

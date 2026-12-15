@@ -60,3 +60,15 @@ def test_parse_junit_xml_invalid():
 
     assert exc_info.value.status_code == 400
     assert "Invalid JUnit XML format" in exc_info.value.detail
+
+
+def test_extract_failure_without_classname():
+    xml_str = """<testsuite name="suite"><testcase name="test">
+      <failure>Failure message</failure>
+    </testcase></testsuite>"""
+    collection = XMLTestFailureCollection()
+    collection.parse(xml_str)
+    collection.extract_failures(test_run_id=1)
+    assert len(collection.failures) == 1
+    assert collection.failures[0].test_name == "test"
+    assert collection.failures[0].failure_text == "Failure message"
